@@ -43,7 +43,14 @@ async function registerUserController(req,res){
         process.env.JWT_SECRET,
         {expiresIn:"1D"}
     )
-    res.cookie("token",token)
+    res.cookie("token", token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production"
+            ? "none"
+            : "lax",
+        maxAge: 24 * 60 * 60 * 1000
+    });
 
     res.status(201).json({
         message:"user successfully created",
@@ -89,7 +96,14 @@ async function loginUserController(req,res){
         {expiresIn:"1D"}
     )
 
-    res.cookie("token",token)
+    res.cookie("token", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production"
+        ? "none"
+        : "lax",
+    maxAge: 24 * 60 * 60 * 1000
+});
 
     res.status(200).json({
         message:"user loggedin successfully",
@@ -115,7 +129,13 @@ async function logoutuserController(req,res){
             token
         })
     }
-    res.clearCookie("token")
+    res.clearCookie("token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production"
+        ? "none"
+        : "lax"
+});
 
     return res.status(200).json({
         message:"user logged out successfully"
