@@ -1,7 +1,9 @@
+require("dotenv").config();
 import axios from "axios"
+const URL=process.env.VITE_API_URL || "http://localhost:3000"
 
 const api=axios.create({
-    baseURL:"http://localhost:3000",
+    baseURL:URL,
     withCredentials:true
 })
 
@@ -30,7 +32,7 @@ export async function login({email,password}){
 
 export async function logout(){
     try{
-        const response=await axios.get("http://localhost:3000/api/auth/logout",{
+        const response=await axios.get("/api/auth/logout",{
             withCredentials:true
         });
 
